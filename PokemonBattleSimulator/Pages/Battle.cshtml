@@ -5,41 +5,89 @@
     ViewData["Title"] = "Pokemon Battle";
 }
 
-@* Displays the battle screen title *@
-<div class="text-center">
-    <h1>POKEMON BATTLE</h1>
-    <p>Get ready to battle!</p>
+<div class="battle-screen">
+
+    @* Displays the battle screen title *@
+    <div class="battle-header">
+        <h1>POKEMON BATTLE</h1>
+    </div>
+
+    @* Displays the opponents Pokemon *@
+    <div class="row opponent-section">
+        <div class="col-md-6"></div>
+
+        <div class="col-md-6 text-center">
+            <h5>Opponent: @Model.OpponentPokemon.Name</h5>
+
+            <p>HP: @((int)((double)Model.OpponentHealth / Model.OpponentPokemon.MaxHP * 100))%</p>
+
+            <img src="~/images/@Model.OpponentPokemon.ImageFile"
+                 alt="@Model.OpponentPokemon.Name"
+                 class="pokemon-image" />
+        </div>
+    </div>
+
+    @* Displays the players selected Pokemon and the battle log *@
+    <div class="row player-section">
+
+        <div class="col-md-6 text-center">
+            <p>HP: @((int)((double)Model.PlayerHealth / Model.PlayerPokemon.MaxHP * 100))%</p>
+
+            <h5>Your Pokemon: @Model.PlayerPokemon.Name</h5>
+
+            <img src="~/images/@Model.PlayerPokemon.ImageFile"
+                 alt="@Model.PlayerPokemon.Name"
+                 class="pokemon-image" />
+        </div>
+
+        @* Displays the battle log *@
+        <div class="col-md-6">
+            <div class="battle-log">
+                <h4>BATTLE LOG</h4>
+                @* Displays each battle message *@
+                @foreach (string message in Model.BattleLog.Split('\n'))
+                {
+                    string messageClass = "log-normal";
+
+                    // Changes the color for critical hits
+                    if (message.Contains("Critical hit"))
+                    {
+                        messageClass = "log-critical";
+                    }
+                    // Changes the color for defense messages
+                    else if (message.Contains("defend") ||
+                            message.Contains("defense") ||
+                            message.Contains("Perfect Block"))
+                    {
+                        messageClass = "log-defend";
+                    }
+                    // Changes the color for attack messages
+                    else if (message.Contains("attacked"))
+                    {
+                        messageClass = "log-attack";
+                    }
+
+                    <p class="@messageClass">@message</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    @* Displays the player action buttons (Attack/Defend) and allows the player
+    to attack or defend the opponent*@
+    <div class="battle-actions">
+        <form method="post" asp-page-handler="Attack" id="attackForm">
+            <button type="submit" class="btn btn-danger" id="attackButton">
+                Attack
+            </button>
+        </form>
+
+        <form method="post" asp-page-handler="Defend">
+            <button type="submit" class="btn btn-secondary">
+                Defend
+            </button>
+        </form>
+    </div>
+
 </div>
 
-@* Displays the opponents Pokemon *@
-<div class="text-center mt-4">
-    <h2>Opponent: @Model.OpponentPokemon.Name</h2>
-
-    <img src="~/images/@Model.OpponentPokemon.ImageFile"
-         alt="@Model.OpponentPokemon.Name"
-         class="img-fluid"
-         style="height: 200px; object-fit: contain;" />
-
-    <p>Health: @Model.OpponentHealth</p>
-</div>
-
-@* Displays the players selected Pokemon *@
-<div class="text-center mt-5">
-    <h2>Your Pokemon: @Model.PlayerPokemon.Name</h2>
-
-    <img src="~/images/@Model.PlayerPokemon.ImageFile"
-         alt="@Model.PlayerPokemon.Name"
-         class="img-fluid"
-         style="height: 200px; object-fit: contain;" />
-
-    <p>Health: @Model.PlayerHealth</p>
-</div>
-
-@* Allows the player to attack the opponent *@
-<div class="text-center mt-4">
-    <form method="post" asp-page-handler="Attack">
-        <button type="submit" class="btn btn-danger">
-            Attack
-        </button>
-    </form>
-</div>

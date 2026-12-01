@@ -22,7 +22,6 @@ C:\Users\rodin\Final C# Project\PokemonBattleSimulator\PokemonBattleSimulator\ob
 C:\Users\rodin\Final C# Project\PokemonBattleSimulator\PokemonBattleSimulator\obj\Debug\net10.0\scopedcss\Pages\Shared\_Layout.cshtml.rz.scp.css
 C:\Users\rodin\Final C# Project\PokemonBattleSimulator\PokemonBattleSimulator\obj\Debug\net10.0\scopedcss\bundle\PokemonBattleSimulator.styles.css
 C:\Users\rodin\Final C# Project\PokemonBattleSimulator\PokemonBattleSimulator\obj\Debug\net10.0\scopedcss\projectbundle\PokemonBattleSimulator.bundle.scp.css
-C:\Users\rodin\Final C# Project\PokemonBattleSimulator\PokemonBattleSimulator\obj\Debug\net10.0\compressed\7yyttwwukj-{0}-b9sayid5wm-b9sayid5wm.gz
 C:\Users\rodin\Final C# Project\PokemonBattleSimulator\PokemonBattleSimulator\obj\Debug\net10.0\compressed\yyl1sv4ajn-{0}-61n19gt1b8-61n19gt1b8.gz
 C:\Users\rodin\Final C# Project\PokemonBattleSimulator\PokemonBattleSimulator\obj\Debug\net10.0\compressed\2lmrdcc1he-{0}-xtxxf3hu2r-xtxxf3hu2r.gz
 C:\Users\rodin\Final C# Project\PokemonBattleSimulator\PokemonBattleSimulator\obj\Debug\net10.0\compressed\eglikyyjsb-{0}-bqjiyaj88i-bqjiyaj88i.gz
@@ -96,3 +95,4 @@ C:\Users\rodin\Final C# Project\PokemonBattleSimulator\PokemonBattleSimulator\ob
 C:\Users\rodin\Final C# Project\PokemonBattleSimulator\PokemonBattleSimulator\obj\Debug\net10.0\PokemonBattleSimulator.pdb
 C:\Users\rodin\Final C# Project\PokemonBattleSimulator\PokemonBattleSimulator\obj\Debug\net10.0\PokemonBattleSimulator.genruntimeconfig.cache
 C:\Users\rodin\Final C# Project\PokemonBattleSimulator\PokemonBattleSimulator\obj\Debug\net10.0\ref\PokemonBattleSimulator.dll
+C:\Users\rodin\Final C# Project\PokemonBattleSimulator\PokemonBattleSimulator\obj\Debug\net10.0\compressed\7yyttwwukj-{0}-j62jgh6upp-j62jgh6upp.gz

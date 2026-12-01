@@ -67,7 +67,7 @@ namespace PokemonBattleSimulator.Models
                 PokemonID = 6,
                 Name = "Jigglypuff",
                 Type = "Fairy",
-                Attack = 10,
+                Attack = 12,
                 MaxHP = 120,
                 CurrentHP = 120,
                 ImageFile = "jigglypuff.png"
