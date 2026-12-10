@@ -1,9 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using PokemonBattleSimulator.Models;
-using System;
-using System.Collections.Generic;
-using Microsoft.AspNetCore.Http;
+using PokemonBattleSimulator.Data;
+
 
 namespace PokemonBattleSimulator.Pages
 {
@@ -18,6 +17,9 @@ namespace PokemonBattleSimulator.Pages
         // Stores each Pokemons current health
         public int PlayerHealth { get; set; }
         public int OpponentHealth { get; set; }
+
+        // Stores the result of the battle
+        public string BattleResult { get; set; } = "";
 
         // Stores the messages displayed in the battle log
         public string BattleLog { get; set; } = "";
@@ -108,7 +110,7 @@ namespace PokemonBattleSimulator.Pages
             // Adds the players attack to the battle log
             BattleLog += "\n" + PlayerPokemon.Name + " attacked " + OpponentPokemon.Name + "!";
 
-            // Makes the attack have a 20% chance to become a critical hit
+    
             Random random = new Random();
 
             // Makes the attack have a 20% chance to become a critical hit
@@ -167,12 +169,16 @@ namespace PokemonBattleSimulator.Pages
             // Saves the updated battle log
             HttpContext.Session.SetString("BattleLog", BattleLog);
 
-            // Stops the opponents turn if its health reaches zero
+            // This checks if the player defeated the opponent
             if (OpponentHealth <= 0)
             {
+                BattleResult = "Victory";
+
+                // Saves the completed battle with the player as the winner
+                Database.SaveBattle(playerID, opponentID, playerID);
+
                 return Page();
             }
-
             // Waits 2 seconds before the opponents turn
             System.Threading.Thread.Sleep(2000);
 
@@ -207,7 +213,7 @@ namespace PokemonBattleSimulator.Pages
                 }
             }
 
-            // Checks whether the opponent decided to defend
+            // Will checks to see if the opponent decided to defend
             bool opponentDefends = HttpContext.Session.GetInt32("OpponentDefends") == 1;
 
             // Adds a message to the battle log if the opponent decided to defend
@@ -225,6 +231,18 @@ namespace PokemonBattleSimulator.Pages
                 // Adds the opponents attack to the battle log
                 BattleLog += "\n" + OpponentPokemon.Name + " attacked " + PlayerPokemon.Name + "!";
 
+                // Gives the opponents attack a 20% chance to become a critical hit
+                Random random = new Random();
+                bool criticalHit = random.Next(1, 101) <= 20;
+
+                if (criticalHit)
+                {
+                    opponentDamage = opponentDamage * 2;
+
+                    // Adds the critical hit message to the battle log
+                    BattleLog += "\nCritical hit!";
+                }
+
                 // Reduces the players health and doesn't allow it to drop below zero
                 PlayerHealth = Math.Max(0, PlayerHealth - opponentDamage);
 
@@ -235,6 +253,15 @@ namespace PokemonBattleSimulator.Pages
             // Saves the updated health
             HttpContext.Session.SetInt32("PlayerHealth", PlayerHealth);
             HttpContext.Session.SetInt32("OpponentHealth", OpponentHealth);
+
+            // Checks to see if the player lost the battle
+           if (PlayerHealth <= 0)
+            {
+                BattleResult = "Defeat";
+
+                // Saves the finished battle with the opponent as the winner
+                Database.SaveBattle(playerID, opponentID, opponentID);
+            }
 
             // Saves the updated battle log
             HttpContext.Session.SetString("BattleLog", BattleLog);
@@ -278,6 +305,17 @@ namespace PokemonBattleSimulator.Pages
 
             int opponentDamage = CalculateDamage(OpponentPokemon);
 
+            // Gives the opponents attack a 20% chance to become a critical hit
+            bool criticalHit = random.Next(1, 101) <= 20;
+
+            if (criticalHit)
+            {
+                opponentDamage = opponentDamage * 2;
+
+                // Adds the critical hit message to the battle log
+                BattleLog += "\nCritical hit!";
+            }
+
             // Gives the player a 35% chance to perfect block
             bool perfectBlock = random.Next(1, 101) <= 35;
 
@@ -311,6 +349,15 @@ namespace PokemonBattleSimulator.Pages
 
             // Saves the updated battle log
             HttpContext.Session.SetString("BattleLog", BattleLog);
+
+            // Checks to see if the player lost the battle
+            if (PlayerHealth <= 0)
+            {
+                BattleResult = "Defeat";
+
+                // Saves the completed battle with the opponent as the winner
+                Database.SaveBattle(playerID, opponentID, opponentID);
+            }
 
             return Page();
         }

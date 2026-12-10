@@ -5,7 +5,28 @@
     ViewData["Title"] = "Pokemon Battle";
 }
 
-<div class="battle-screen">
+@if (Model.BattleResult != "")
+{
+    <div class="text-center">
+        @if (Model.BattleResult == "Victory")
+        {
+            <h1>VICTORY!</h1>
+            <h3>Congratulation! You won the battle!</h3>
+        }
+        else
+        {
+            <h1>DEFEAT!</h1>
+            <h3>Better luck next time. Don't Give up!</h3>
+        }
+
+        <a asp-page="/Index" class="btn btn-primary">
+            Choose Another Pokemon
+        </a>
+    </div>
+}
+else
+{
+    <div class="battle-screen">
 
     @* Displays the battle screen title *@
     <div class="battle-header">
@@ -76,6 +97,9 @@
     @* Displays the player action buttons (Attack/Defend) and allows the player
     to attack or defend the opponent*@
     <div class="battle-actions">
+
+        <h4>What will @Model.PlayerPokemon.Name do?</h4>
+
         <form method="post" asp-page-handler="Attack" id="attackForm">
             <button type="submit" class="btn btn-danger" id="attackButton">
                 Attack
@@ -89,5 +113,5 @@
         </form>
     </div>
 
-</div>
+</div>}
 

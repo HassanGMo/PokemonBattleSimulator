@@ -1,0 +1,64 @@
+@page
+@model PokemonBattleSimulator.Pages.BattleHistoryModel
+
+@{
+    ViewData["Title"] = "Battle History";
+}
+
+<div class="container mt-4">
+
+    @* Shows the page title *@
+    <div class="text-center">
+        <h1>BATTLE HISTORY</h1>
+        <p>View your previous Pokemon battles.</p>
+    </div>
+
+    @* Shows the saved battle records *@
+    <table class="table table-dark table-striped mt-4">
+        <thead>
+            <tr>
+                <th>Battle ID</th>
+                <th>Your Pokémon</th>
+                <th>Opponent</th>
+                <th>Winner</th>
+                <th>Date Played</th>
+                <th>Notes</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var battle in Model.Battles)
+            {
+                <tr>
+                    <td>@battle.BattleID</td>
+                    <td>@battle.PlayerName</td>
+                    <td>@battle.OpponentName</td>
+                    <td>@battle.WinnerName</td>
+                    <td>@battle.DatePlayed</td>
+                    <td>
+                        <form method="post" asp-page-handler="Update">
+                            <input type="hidden" name="battleID" value="@battle.BattleID" />
+                            <input type="text" name="notes" class="form-control form-control-sm" placeholder="Enter notes" />
+                            <button type="submit" class="btn btn-primary btn-sm mt-1">Update</button>
+                        </form>
+                    </td>
+                    <td>
+                        <form method="post" asp-page-handler="Delete">
+                            <input type="hidden" name="battleID" value="@battle.BattleID" />
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @* Returns the player to the Pokemon selection screen *@
+    <div class="text-center mt-4">
+        <a asp-page="/Index" class="btn btn-primary">
+            Return to Pokemon Selection
+        </a>
+    </div>
+
+</div>
